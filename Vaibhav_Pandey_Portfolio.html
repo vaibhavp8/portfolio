@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vaibhav Pandey — Botanist → ML Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0a1614;
+    --bg-panel: #0e1e1a;
+    --bg-card: #12241f;
+    --line: #1f3a32;
+    --line-soft: #16302a;
+    --text: #e9f2ee;
+    --text-dim: #8fa79c;
+    --text-faint: #5c766c;
+    --cyan: #5eead4;
+    --cyan-dim: rgba(94,234,212,0.14);
+    --amber: #e8a33d;
+    --amber-dim: rgba(232,163,61,0.14);
+    --radius: 3px;
+    --maxw: 1120px;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; scroll-padding-top:76px; }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
+  }
+
+  body{
+    background:
+      radial-gradient(1100px 620px at 82% -8%, rgba(94,234,212,0.10), transparent 60%),
+      radial-gradient(900px 700px at 4% 106%, rgba(232,163,61,0.08), transparent 60%),
+      linear-gradient(180deg, #0c1a17 0%, #0a1614 45%, #08120f 100%);
+    color:var(--text);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  body::before{
+    content:"";
+    position:fixed; top:0; right:0; bottom:0; left:0;
+    background-image:
+      linear-gradient(rgba(94,234,212,0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(94,234,212,0.055) 1px, transparent 1px),
+      linear-gradient(rgba(94,234,212,0.09) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(94,234,212,0.09) 1px, transparent 1px),
+      radial-gradient(circle at 1px 1px, rgba(94,234,212,0.05) 1px, transparent 0);
+    background-size: 28px 28px, 28px 28px, 140px 140px, 140px 140px, 28px 28px;
+    -webkit-mask-image: radial-gradient(ellipse 100% 60% at 50% 0%, black 35%, transparent 92%);
+    mask-image: radial-gradient(ellipse 100% 60% at 50% 0%, black 35%, transparent 92%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  body::after{
+    content:"";
+    position:fixed; top:0; right:0; bottom:0; left:0;
+    background:
+      linear-gradient(115deg, transparent 48%, rgba(94,234,212,0.025) 50%, transparent 52%),
+      linear-gradient(25deg, transparent 48%, rgba(232,163,61,0.02) 50%, transparent 52%);
+    background-size: 100% 100%;
+    pointer-events:none;
+    z-index:0;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 32px; position:relative; z-index:1; }
+
+  ::selection{ background:var(--cyan); color:#06110e; }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    background:rgba(10,22,20,0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .nav-inner{
+    max-width:var(--maxw); margin:0 auto; padding:0 32px;
+    height:64px; display:flex; align-items:center; justify-content:space-between;
+  }
+  .nav-mark{
+    font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:15px;
+    letter-spacing:0.02em;
+    display:flex; align-items:center; gap:8px;
+  }
+  .nav-mark .dot{
+    width:8px; height:8px; border-radius:50%;
+    background:var(--cyan);
+    box-shadow:0 0 10px 2px var(--cyan-dim);
+  }
+  .nav-links{ display:flex; gap:36px; font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.04em; }
+  .nav-links a{
+    color:var(--text-dim); position:relative; padding:4px 0;
+    transition:color .25s ease;
+  }
+  .nav-links a:hover, .nav-links a.active{ color:var(--cyan); }
+  .nav-links a::after{
+    content:""; position:absolute; left:0; bottom:0; height:1px; width:0;
+    background:var(--cyan); transition:width .25s ease;
+  }
+  .nav-links a:hover::after, .nav-links a.active::after{ width:100%; }
+  .nav-cta{
+    font-family:'IBM Plex Mono', monospace; font-size:12px;
+    border:1px solid var(--line); padding:7px 14px; border-radius:var(--radius);
+    color:var(--text); transition:border-color .25s ease, color .25s ease;
+  }
+  .nav-cta:hover{ border-color:var(--cyan); color:var(--cyan); }
+  .nav-toggle{ display:none; }
+
+  /* ---------- HERO ---------- */
+  #hero{
+    position:relative;
+    min-height:100vh;
+    display:flex; flex-direction:column; justify-content:center;
+    padding-top:110px; padding-bottom:80px;
+    overflow:hidden;
+  }
+  #hero-canvas{
+    position:absolute; top:0; right:0; bottom:0; left:0; width:100%; height:100%;
+    z-index:0; opacity:0.55;
+  }
+  .hero-fade{
+    position:absolute; top:0; right:0; bottom:0; left:0;
+    background:linear-gradient(180deg, rgba(10,22,20,0.15) 0%, rgba(10,22,20,0.55) 68%, var(--bg) 100%);
+    z-index:1; pointer-events:none;
+  }
+  .hero-content{ position:relative; z-index:2; }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.14em;
+    color:var(--amber); text-transform:uppercase;
+    display:flex; align-items:center; gap:10px; margin-bottom:22px;
+  }
+  .eyebrow::before{ content:""; width:26px; height:1px; background:var(--amber); }
+
+  h1.hero-name{
+    font-family:'Space Grotesk', sans-serif; font-weight:700;
+    font-size:clamp(42px, 8vw, 92px);
+    line-height:0.98; letter-spacing:-0.02em;
+    max-width:16ch;
+  }
+  .hero-tagline{
+    margin-top:26px; max-width:640px;
+    font-size:clamp(16px, 2vw, 19px); color:var(--text-dim);
+    font-weight:400;
+  }
+  .hero-tagline strong{ color:var(--text); font-weight:500; }
+
+  .hero-meta{
+    margin-top:34px; display:flex; flex-wrap:wrap; gap:10px 14px;
+    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--text-dim);
+  }
+  .chip{
+    border:1px solid var(--line); padding:6px 12px; border-radius:100px;
+    display:flex; align-items:center; gap:7px;
+  }
+  .chip .pip{ width:6px; height:6px; border-radius:50%; background:var(--cyan); }
+
+  .hero-actions{ margin-top:42px; display:flex; gap:16px; flex-wrap:wrap; }
+  .btn{
+    font-family:'IBM Plex Mono', monospace; font-size:13px;
+    padding:13px 26px; border-radius:var(--radius);
+    display:inline-flex; align-items:center; gap:10px;
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+  }
+  .btn-primary{
+    background:var(--cyan); color:#06110e; font-weight:500;
+    box-shadow:0 0 0 0 rgba(94,234,212,0.4);
+  }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 8px 24px -6px rgba(94,234,212,0.45); }
+  .btn-ghost{ border:1px solid var(--line); color:var(--text); }
+  .btn-ghost:hover{ border-color:var(--cyan); color:var(--cyan); transform:translateY(-2px); }
+
+  .scroll-cue{
+    position:absolute; bottom:36px; left:32px; z-index:2;
+    font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--text-faint);
+    display:flex; align-items:center; gap:10px;
+  }
+  .scroll-cue .line{ width:1px; height:34px; background:linear-gradient(var(--text-faint), transparent); }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ position:relative; padding:120px 0; border-top:1px solid var(--line-soft); scroll-margin-top:76px; }
+  .section-head{ margin-bottom:56px; }
+  .section-num{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--amber);
+    letter-spacing:0.1em;
+  }
+  .section-title{
+    font-family:'Space Grotesk', sans-serif; font-weight:600;
+    font-size:clamp(28px, 4vw, 40px); margin-top:10px; letter-spacing:-0.01em;
+  }
+  .section-sub{ margin-top:14px; max-width:60ch; color:var(--text-dim); font-size:15.5px; }
+
+  .reveal{ opacity:1; transform:none; }
+  .js .reveal{ opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease; }
+  .js .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{ display:grid; grid-template-columns:1.3fr 1fr; gap:64px; align-items:start; }
+  .about-text p{ color:var(--text-dim); font-size:16px; max-width:56ch; }
+  .about-text p + p{ margin-top:16px; }
+  .about-text .accent-word{ color:var(--cyan); }
+
+  .stat-list{ border-top:1px solid var(--line-soft); }
+  .stat-row{
+    display:flex; justify-content:space-between; align-items:baseline;
+    padding:20px 0; border-bottom:1px solid var(--line-soft);
+  }
+  .stat-num{ font-family:'Space Grotesk', sans-serif; font-size:30px; color:var(--cyan); font-weight:600; }
+  .stat-label{ font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--text-dim); text-align:right; max-width:18ch; letter-spacing:0.02em; }
+
+  /* ---------- WORK ---------- */
+  .work-feature{
+    border:1px solid var(--line); border-radius:6px; padding:44px;
+    background:linear-gradient(160deg, var(--bg-card), var(--bg-panel));
+    position:relative; overflow:hidden; margin-bottom:28px;
+  }
+  .work-feature::before{
+    content:""; position:absolute; top:-40%; right:-15%; width:420px; height:420px;
+    background:radial-gradient(circle, var(--cyan-dim), transparent 70%);
+    pointer-events:none;
+  }
+  .work-kicker{ font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--cyan); letter-spacing:0.1em; text-transform:uppercase; }
+  .work-title{ font-family:'Space Grotesk', sans-serif; font-size:clamp(24px,3vw,32px); font-weight:600; margin-top:12px; }
+  .work-desc{ color:var(--text-dim); margin-top:16px; max-width:62ch; font-size:15.5px; }
+  .tag-row{ display:flex; flex-wrap:wrap; gap:9px; margin-top:24px; }
+  .tag{
+    font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--text-dim);
+    border:1px solid var(--line); padding:5px 11px; border-radius:100px;
+  }
+  .work-link{
+    margin-top:26px; display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--cyan);
+    border-bottom:1px solid transparent; padding-bottom:2px; transition:border-color .2s ease;
+  }
+  .work-link:hover{ border-color:var(--cyan); }
+
+  .work-grid{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .work-card{
+    border:1px solid var(--line); border-radius:6px; padding:32px;
+    background:var(--bg-panel); transition:border-color .25s ease, transform .25s ease;
+  }
+  .work-card:hover{ border-color:var(--line-soft); transform:translateY(-3px); border-color:#2a4a40; }
+  .work-card .work-title{ font-size:20px; }
+  .work-card .work-desc{ font-size:14.5px; margin-top:10px; }
+  .work-card .tag-row{ margin-top:18px; }
+
+  /* ---------- GROWTH TIMELINE ---------- */
+  .timeline{ position:relative; padding-left:36px; }
+  .timeline::before{
+    content:""; position:absolute; left:5px; top:6px; bottom:6px; width:1px;
+    background:linear-gradient(var(--amber), var(--cyan));
+    opacity:0.5;
+  }
+  .t-item{ position:relative; padding-bottom:52px; }
+  .t-item:last-child{ padding-bottom:0; }
+  .t-node{
+    position:absolute; left:-36px; top:3px; width:11px; height:11px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--cyan);
+    box-shadow:0 0 0 4px var(--bg);
+  }
+  .t-item.organic .t-node{ border-color:var(--amber); }
+  .t-date{ font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--text-faint); letter-spacing:0.06em; text-transform:uppercase; }
+  .t-title{ font-family:'Space Grotesk', sans-serif; font-size:19px; font-weight:600; margin-top:8px; }
+  .t-org{ color:var(--text-dim); font-size:13.5px; margin-top:3px; }
+  .t-desc{ color:var(--text-dim); font-size:14.5px; margin-top:10px; max-width:58ch; }
+
+  /* ---------- SKILLS ---------- */
+  .skill-groups{ display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--line-soft); border:1px solid var(--line-soft); }
+  .skill-group{ background:var(--bg); padding:32px; }
+  .skill-group-name{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--amber); letter-spacing:0.08em; text-transform:uppercase; }
+  .skill-chip-row{ display:flex; flex-wrap:wrap; gap:9px; margin-top:18px; }
+  .skill-chip{
+    font-size:13.5px; color:var(--text); background:var(--bg-card);
+    border:1px solid var(--line); padding:7px 13px; border-radius:var(--radius);
+  }
+
+  /* ---------- CERTIFICATIONS ---------- */
+  .cert-list{ display:flex; flex-direction:column; }
+  .cert-row{
+    display:flex; justify-content:space-between; align-items:center; gap:24px;
+    padding:26px 0; border-bottom:1px solid var(--line-soft);
+    flex-wrap:wrap;
+  }
+  .cert-row:first-child{ border-top:1px solid var(--line-soft); }
+  .cert-name{ font-family:'Space Grotesk', sans-serif; font-size:18px; font-weight:600; }
+  .cert-issuer{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--text-dim); margin-top:6px; }
+  .cert-verify{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--cyan);
+    border:1px solid var(--line); padding:8px 16px; border-radius:100px;
+    white-space:nowrap; transition:border-color .2s ease;
+  }
+  .cert-verify:hover{ border-color:var(--cyan); }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  #contact{ border-top:1px solid var(--line-soft); }
+  .contact-grid{ display:grid; grid-template-columns:1.2fr 1fr; gap:64px; }
+  .contact-lead{ font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:clamp(28px,4vw,42px); letter-spacing:-0.01em; max-width:14ch; }
+  .contact-sub{ margin-top:18px; color:var(--text-dim); max-width:46ch; font-size:15.5px; }
+  .contact-links{ display:flex; flex-direction:column; gap:2px; }
+  .contact-link{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:18px 0; border-bottom:1px solid var(--line-soft);
+    font-family:'IBM Plex Mono', monospace; font-size:14px;
+    transition:color .2s ease, padding-left .2s ease;
+  }
+  .contact-link span:first-child{ color:var(--text-dim); font-size:11.5px; letter-spacing:0.08em; text-transform:uppercase; }
+  .contact-link span:last-child{ color:var(--text); }
+  .contact-link:hover{ padding-left:6px; }
+  .contact-link:hover span:last-child{ color:var(--cyan); }
+
+  footer{
+    padding:32px 0 44px; border-top:1px solid var(--line-soft);
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
+    font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--text-faint);
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 860px){
+    .about-grid, .contact-grid{ grid-template-columns:1fr; gap:40px; }
+    .work-grid{ grid-template-columns:1fr; }
+    .skill-groups{ grid-template-columns:1fr; }
+    .nav-links{ display:none; }
+    section{ padding:88px 0; }
+    .wrap{ padding:0 22px; }
+    .nav-inner{ padding:0 22px; }
+  }
+
+  :focus-visible{ outline:2px solid var(--cyan); outline-offset:3px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#hero" class="nav-mark"><span class="dot"></span>VP // ML</a>
+    <div class="nav-links" id="navLinks">
+      <a href="#work">Work</a>
+      <a href="#growth">Growth</a>
+      <a href="#skills">Skills</a>
+      <a href="#certifications">Certs</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="nav-cta">Let's talk →</a>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section id="hero" style="border-top:none; padding-bottom:0;">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-fade"></div>
+  <div class="wrap hero-content">
+    <div class="eyebrow">Botany graduate → Machine Learning</div>
+    <h1 class="hero-name">Vaibhav<br>Pandey</h1>
+    <p class="hero-tagline">I spent four years studying how <strong>living systems grow, adapt, and self-organize</strong>. Now I point that same curiosity at systems that learn — building practical NLP and ML applications from the ground up.</p>
+    <div class="hero-meta">
+      <div class="chip"><span class="pip"></span>New Delhi, India</div>
+      <div class="chip"><span class="pip"></span>Open to AI / ML roles</div>
+      <div class="chip"><span class="pip"></span>Python · NLP · Scikit-learn</div>
+    </div>
+    <div class="hero-actions">
+      <a href="#work" class="btn btn-primary">View my work</a>
+      <a href="#contact" class="btn btn-ghost">Get in touch</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><div class="line"></div>SCROLL</div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="section-num">00 / ORIGIN</div>
+        <h2 class="section-title">Roots before networks</h2>
+        <div class="about-text" style="margin-top:26px;">
+          <p>I graduated with a <span class="accent-word">B.Sc. (Hons.) in Botany</span> from the University of Delhi — training that was really about pattern, structure, and how complex behavior emerges from simple rules. That's the same lens I now bring to machine learning.</p>
+          <p>I've completed the <span class="accent-word">Machine Learning Specialization</span> (DeepLearning.AI &amp; Stanford University) and a <span class="accent-word">Google Cloud AI/ML certification</span>, and I learn by building — most recently an NLP pipeline that screens résumés using TF-IDF and Scikit-learn, shipped as a real-time Streamlit app.</p>
+          <p>Alongside that, five years of tutoring 100+ students taught me something most ML courses don't: how to take a hard idea apart and hand back only the pieces that matter.</p>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="stat-list">
+          <div class="stat-row"><span class="stat-num">5+</span><span class="stat-label">Years tutoring &amp; mentoring</span></div>
+          <div class="stat-row"><span class="stat-num">100+</span><span class="stat-label">Students taught, Classes 8–12</span></div>
+          <div class="stat-row"><span class="stat-num">20+</span><span class="stat-label">Python applications built</span></div>
+          <div class="stat-row"><span class="stat-num">04</span><span class="stat-label">ML Specialization courses completed</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WORK ================= -->
+<section id="work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-num">01 / SELECTED WORK</div>
+      <h2 class="section-title">Things I've built</h2>
+      <p class="section-sub">From a full NLP pipeline to a shelf of small Python tools — projects that trace the move from theory to shipped product.</p>
+    </div>
+
+    <div class="work-feature reveal">
+      <div class="work-kicker">Featured — NLP / Machine Learning</div>
+      <h3 class="work-title">Resume Screening AI</h3>
+      <p class="work-desc">An end-to-end NLP-based résumé screening application. Raw résumé text is cleaned and preprocessed, converted into TF-IDF feature vectors, and passed through a classification model trained with Scikit-learn — then wrapped in a Streamlit interface for real-time analysis and prediction.</p>
+      <div class="tag-row">
+        <span class="tag">Python</span><span class="tag">NLP</span><span class="tag">TF-IDF</span><span class="tag">Scikit-learn</span><span class="tag">Streamlit</span>
+      </div>
+      <a href="https://github.com/vaibhavp8/resume-screening-ai" target="_blank" rel="noopener" class="work-link">View repository ↗</a>
+    </div>
+
+    <div class="work-grid">
+      <div class="work-card reveal">
+        <div class="work-kicker">Web / Deployment</div>
+        <h3 class="work-title">V8 Academy Website</h3>
+        <p class="work-desc">A live educational website designed, developed, and deployed using AI-assisted development tools and modern web workflows.</p>
+        <div class="tag-row"><span class="tag">Web Dev</span><span class="tag">AI-assisted dev</span><span class="tag">Deployment</span></div>
+        <a href="https://v8academy.netlify.app/" target="_blank" rel="noopener" class="work-link">Visit site ↗</a>
+      </div>
+      <div class="work-card reveal">
+        <div class="work-kicker">Programming Fundamentals</div>
+        <h3 class="work-title">20+ Python Mini Projects</h3>
+        <p class="work-desc">Contact Book, Banking System, Hangman, To-Do List, Alarm Clock, Countdown Timer, Encryption Tool — core logic, data structures, and OOP in practice.</p>
+        <div class="tag-row"><span class="tag">Python</span><span class="tag">OOP</span><span class="tag">Data Structures</span></div>
+        <a href="https://github.com/vaibhavp8" target="_blank" rel="noopener" class="work-link">GitHub profile ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GROWTH TIMELINE ================= -->
+<section id="growth">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-num">02 / GROWTH</div>
+      <h2 class="section-title">From lecture halls to loss functions</h2>
+      <p class="section-sub">Botany degree in amber, machine learning in cyan — one continuous line.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="t-item organic reveal">
+        <div class="t-node"></div>
+        <div class="t-date">2022 — 2025</div>
+        <div class="t-title">B.Sc. (Hons.) Botany</div>
+        <div class="t-org">Deshbandhu College, University of Delhi · CGPA 7.061 / 10</div>
+      </div>
+      <div class="t-item organic reveal">
+        <div class="t-node"></div>
+        <div class="t-date">Jan 2021 — Present</div>
+        <div class="t-title">Private Tutor</div>
+        <div class="t-org">Self-Employed, New Delhi</div>
+        <div class="t-desc">Teaching Science, Mathematics, and Biology to 100+ students across Classes 8–12, with individualized learning plans and progress tracking.</div>
+      </div>
+      <div class="t-item organic reveal">
+        <div class="t-node"></div>
+        <div class="t-date">Project-based</div>
+        <div class="t-title">Freelance Video Editor</div>
+        <div class="t-org">Educational &amp; client video editing</div>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-node"></div>
+        <div class="t-date">Milestone</div>
+        <div class="t-title">Machine Learning Specialization</div>
+        <div class="t-org">DeepLearning.AI &amp; Stanford University, via Coursera</div>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-node"></div>
+        <div class="t-date">Jul 2026</div>
+        <div class="t-title">Google Cloud AI/ML Certification</div>
+        <div class="t-org">Introduction to AI and Machine Learning on Google Cloud</div>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-node"></div>
+        <div class="t-date">Shipped</div>
+        <div class="t-title">Resume Screening AI</div>
+        <div class="t-org">Personal project — NLP résumé classifier + Streamlit app</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-num">03 / TOOLKIT</div>
+      <h2 class="section-title">What I build with</h2>
+    </div>
+    <div class="skill-groups reveal">
+      <div class="skill-group">
+        <div class="skill-group-name">Machine Learning &amp; NLP</div>
+        <div class="skill-chip-row">
+          <span class="skill-chip">Supervised Learning</span>
+          <span class="skill-chip">Unsupervised Learning</span>
+          <span class="skill-chip">Regression</span>
+          <span class="skill-chip">Classification</span>
+          <span class="skill-chip">Recommender Systems</span>
+          <span class="skill-chip">Reinforcement Learning</span>
+          <span class="skill-chip">TF-IDF</span>
+          <span class="skill-chip">Text Preprocessing</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-name">Tools &amp; Platforms</div>
+        <div class="skill-chip-row">
+          <span class="skill-chip">Scikit-learn</span>
+          <span class="skill-chip">Streamlit</span>
+          <span class="skill-chip">Git</span>
+          <span class="skill-chip">GitHub</span>
+          <span class="skill-chip">Google Cloud Platform</span>
+          <span class="skill-chip">VS Code</span>
+          <span class="skill-chip">Jupyter Notebook</span>
+          <span class="skill-chip">Excel</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-name">Programming</div>
+        <div class="skill-chip-row">
+          <span class="skill-chip">Python</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-name">Currently Learning</div>
+        <div class="skill-chip-row">
+          <span class="skill-chip">Pandas</span>
+          <span class="skill-chip">TensorFlow</span>
+          <span class="skill-chip">Advanced Machine Learning</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CERTIFICATIONS ================= -->
+<section id="certifications">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="section-num">04 / CERTIFICATIONS</div>
+      <h2 class="section-title">Credentials</h2>
+    </div>
+    <div class="cert-list reveal">
+      <div class="cert-row">
+        <div>
+          <div class="cert-name">Machine Learning Specialization</div>
+          <div class="cert-issuer">DeepLearning.AI &amp; Stanford University — Coursera · Supervised ML, Advanced Learning Algorithms, Unsupervised Learning, Recommenders &amp; Reinforcement Learning</div>
+        </div>
+        <a href="https://coursera.org/share/8a203d88e2d4438658f7733af2459862" target="_blank" rel="noopener" class="cert-verify">Verify ↗</a>
+      </div>
+      <div class="cert-row">
+        <div>
+          <div class="cert-name">Introduction to AI and Machine Learning on Google Cloud</div>
+          <div class="cert-issuer">Google Cloud Training — Coursera · Completed Jul 2026</div>
+        </div>
+        <a href="https://coursera.org/verify/SXYB12JX29KG" target="_blank" rel="noopener" class="cert-verify">Verify ↗</a>
+      </div>
+      <div class="cert-row">
+        <div>
+          <div class="cert-name">AI Tools &amp; ChatGPT Workshop</div>
+          <div class="cert-issuer">be10x</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="section-num">05 / CONTACT</div>
+        <h2 class="contact-lead">Let's grow something together.</h2>
+        <p class="contact-sub">Open to entry-level AI/ML, data, and NLP roles. If there's a problem worth building for, I'd like to hear about it.</p>
+      </div>
+      <div class="contact-links reveal">
+        <a class="contact-link" href="mailto:vaibhaviscaptain@gmail.com"><span>Email</span><span>vaibhaviscaptain@gmail.com</span></a>
+        <a class="contact-link" href="tel:+917678203905"><span>Phone</span><span>+91 76782 03905</span></a>
+        <a class="contact-link" href="https://linkedin.com/in/vaibhavpandey08" target="_blank" rel="noopener"><span>LinkedIn</span><span>linkedin.com/in/vaibhavpandey08</span></a>
+        <a class="contact-link" href="https://github.com/vaibhavp8" target="_blank" rel="noopener"><span>GitHub</span><span>github.com/vaibhavp8</span></a>
+        <a class="contact-link" href="#hero"><span>Location</span><span>Najafgarh, New Delhi, India</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <footer>
+      <span>© 2026 Vaibhav Pandey</span>
+      <span>Built with curiosity, Python, and one very patient search algorithm.</span>
+    </footer>
+  </div>
+</section>
+
+<script>
+// ---------- Hero canvas: organic branch → circuit growth ----------
+(function(){
+  const canvas = document.getElementById('hero-canvas');
+  const ctx = canvas.getContext('2d');
+  let w, h, dpr;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function resize(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = canvas.clientWidth = canvas.offsetWidth;
+    h = canvas.clientHeight = canvas.offsetHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+
+  function rand(a,b){ return a + Math.random()*(b-a); }
+
+  // Build a branching structure (roots at bottom, growing upward into "circuit" nodes near top)
+  let segments = []; // {x1,y1,x2,y2,depth,delay,dur}
+  let nodes = []; // {x,y,delay}
+
+  function buildTree(){
+    segments = []; nodes = [];
+    const originCount = window.innerWidth < 860 ? 3 : 5;
+    const baseY = h;
+    for(let i=0;i<originCount;i++){
+      const x0 = (w/(originCount+1))*(i+1) + rand(-40,40);
+      grow(x0, baseY, -90 + rand(-14,14), 0, rand(0,300));
+    }
+    function grow(x,y,angle,depth,delay){
+      if(depth > 6) return;
+      const len = rand(60,120) * Math.pow(0.82, depth);
+      const rad = angle * Math.PI/180;
+      const x2 = x + Math.cos(rad)*len;
+      const y2 = y + Math.sin(rad)*len;
+      const dur = rand(340,520);
+      segments.push({x1:x,y1:y,x2,y2,depth,delay,dur});
+      const isTip = depth >= 3 && Math.random() < 0.55;
+      if(isTip || depth === 6){
+        nodes.push({x:x2,y:y2,delay:delay+dur, r: depth>=5?2.6:1.8});
+      }
+      if(y2 < h*0.02) return;
+      const branches = depth < 2 ? 2 : (Math.random() < 0.65 ? 2 : 1);
+      for(let b=0;b<branches;b++){
+        const spread = branches===2 ? (b===0? rand(-38,-12) : rand(12,38)) : rand(-20,20);
+        if(Math.random() < 0.86){
+          grow(x2, y2, angle+spread, depth+1, delay+dur*0.55);
+        }
+      }
+    }
+  }
+
+  let startTime = null;
+  function draw(ts){
+    if(startTime===null) startTime = ts;
+    const elapsed = ts - startTime;
+    ctx.clearRect(0,0,w,h);
+
+    segments.forEach(s=>{
+      const t = reduceMotion ? 1 : Math.max(0, Math.min(1, (elapsed - s.delay)/s.dur));
+      if(t<=0) return;
+      const cx = s.x1 + (s.x2-s.x1)*t;
+      const cy = s.y1 + (s.y2-s.y1)*t;
+      const colorMix = Math.min(1, s.depth/6);
+      const r = Math.round(232 - (232-94)*colorMix);
+      const g = Math.round(163 + (234-163)*colorMix);
+      const bl = Math.round(61 + (212-61)*colorMix);
+      ctx.strokeStyle = `rgba(${r},${g},${bl},${0.55 - s.depth*0.045})`;
+      ctx.lineWidth = Math.max(0.6, 2.2 - s.depth*0.28);
+      ctx.beginPath();
+      ctx.moveTo(s.x1, s.y1);
+      ctx.lineTo(cx, cy);
+      ctx.stroke();
+    });
+
+    nodes.forEach(n=>{
+      const t = reduceMotion ? 1 : Math.max(0, Math.min(1, (elapsed - n.delay)/260));
+      if(t<=0) return;
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r*t, 0, Math.PI*2);
+      ctx.fillStyle = `rgba(94,234,212,${0.75*t})`;
+      ctx.shadowColor = 'rgba(94,234,212,0.8)';
+      ctx.shadowBlur = 8;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    });
+
+    const maxEnd = reduceMotion ? 0 : Math.max(...segments.map(s=>s.delay+s.dur), 0) + 300;
+    if(elapsed < maxEnd){
+      requestAnimationFrame(draw);
+    }
+  }
+
+  function init(){
+    resize();
+    buildTree();
+    startTime = null;
+    if(reduceMotion){
+      draw(0);
+    } else {
+      requestAnimationFrame(draw);
+    }
+  }
+
+  window.addEventListener('resize', ()=>{ clearTimeout(window.__rt); window.__rt = setTimeout(init, 200); });
+  init();
+})();
+
+// ---------- Scroll reveal (progressive enhancement: content is visible by default) ----------
+(function(){
+  try{
+    if(!('IntersectionObserver' in window)) return; // stay visible, no enhancement
+    document.documentElement.classList.add('js');
+    const els = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.12});
+    els.forEach(el=>io.observe(el));
+    // safety net: force-reveal anything still hidden after 4s (e.g. observer edge cases)
+    setTimeout(()=>{ els.forEach(el=>el.classList.add('in')); }, 4000);
+  }catch(err){
+    document.documentElement.classList.remove('js');
+  }
+})();
+
+// ---------- Nav scroll-spy ----------
+(function(){
+  const links = document.querySelectorAll('.nav-links a');
+  const map = {};
+  links.forEach(l=>{ map[l.getAttribute('href').slice(1)] = l; });
+  const sections = Object.keys(map).map(id=>document.getElementById(id)).filter(Boolean);
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      const link = map[e.target.id];
+      if(!link) return;
+      if(e.isIntersecting){
+        links.forEach(l=>l.classList.remove('active'));
+        link.classList.add('active');
+      }
+    });
+  }, {rootMargin:'-45% 0px -45% 0px'});
+  sections.forEach(s=>io.observe(s));
+})();
+</script>
+
+</body>
+</html>
